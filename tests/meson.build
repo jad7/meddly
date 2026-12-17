@@ -548,3 +548,10 @@ sat_test = executable(
 
 test('sat_test', sat_test)
 
+
+edge_value_roundtrip = executable(
+    'edge_value_roundtrip',
+    'edge_value_roundtrip.cc',
+    dependencies: [gmp_dep, meddly_dep]
+)
+test('edge_value_roundtrip', edge_value_roundtrip)

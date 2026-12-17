@@ -20,6 +20,8 @@
 #include "meddly/terminal.h"
 #include "meddly/io.h"
 
+#include <limits>
+
 // ******************************************************************
 // *                                                                *
 // *                                                                *
@@ -167,13 +169,13 @@ void MEDDLY::edge_value::write(output &s) const
 
         case edge_type::FLOAT:
             s.put("f ");
-            s.put(ev_float);
+            s.put(ev_float, 0, std::numeric_limits<float>::max_digits10);
             s.put(' ');
             return;
 
         case edge_type::DOUBLE:
             s.put("d ");
-            s.put(ev_double);
+            s.put(ev_double, 0, std::numeric_limits<double>::max_digits10);
             s.put(' ');
             return;
 
