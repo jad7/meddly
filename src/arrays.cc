@@ -88,13 +88,13 @@ void MEDDLY::level_array::expand(size_t ns)
 {
     if (ns <= size) return;
 
-    char* d8 = nullptr;
+    signed char* d8 = nullptr;
     short* d16 = nullptr;
     int* d32 = nullptr;
 
     switch (bytes) {
         case 1:   // char array
-            d8 = (char*) realloc(data8, ns * bytes);
+            d8 = (signed char*) realloc(data8, ns * bytes);
             if (!d8) {
                 throw error(error::INSUFFICIENT_MEMORY, __FILE__, __LINE__);
             }
@@ -134,13 +134,13 @@ void MEDDLY::level_array::shrink(size_t ns)
 {
     if (ns >= size) return;
 
-    char* d8 = nullptr;
+    signed char* d8 = nullptr;
     short* d16 = nullptr;
     int* d32 = nullptr;
 
     switch (bytes) {
         case 1:   // char array
-            d8 = (char*) realloc(data8, ns * bytes);
+            d8 = (signed char*) realloc(data8, ns * bytes);
             if (!d8) {
                 throw error(error::INSUFFICIENT_MEMORY, __FILE__, __LINE__);
             }

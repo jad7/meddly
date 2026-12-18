@@ -79,7 +79,7 @@ class MEDDLY::array_watcher {
 */
 class MEDDLY::level_array {
         array_watcher* watch;
-        char* data8;
+        signed char* data8;
         short* data16;
         int* data32;
         size_t size;

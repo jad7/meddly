@@ -548,3 +548,9 @@ sat_test = executable(
 
 test('sat_test', sat_test)
 
+level_array_signed = executable(
+    'level_array_signed',
+    'level_array_signed.cc',
+    dependencies: [gmp_dep, meddly_dep]
+)
+test('level_array_signed', level_array_signed)
